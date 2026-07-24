@@ -26,10 +26,10 @@ Our goal is to refactor the source code to use SDL3, while also introducing new 
 ## What's New
 
 - Migrated the project from SDL 1.2 to SDL3, enabling modern builds and native 64-bit binaries.
-- Added three selectable music soundtracks:
+- Added three selectable music soundtracks (press F9 to toggle):
   - Original soundtrack created by Jorito;
   - Extended original soundtrack (also created by Jorito), featuring music from another Brain Games remake, F1 Spirit;
-  - Alternative soundtrack by Wolf, originally composed for the Road Fighter Wave MSX patch.
+  - Alternative soundtrack (created by Wolf), originally composed for the Road Fighter Wave MSX patch.
 
 - Added keyboard shortcuts (+ and -) to adjust the sound effects (SFX) volume.
 - Added a cheat mode (press T to toggle).
@@ -40,11 +40,12 @@ Our goal is to refactor the source code to use SDL3, while also introducing new 
 
 ## Credits
 
-- Programming: Santi "Brain" Ontañón
+- Game Programming: Santi "Brain" Ontañón
 - Graphics: Miikka "MP83" Poikela
 - Music / SFX: Jorrith "Jorito" Schaap
-- Additional Programming: Maurício "Mauk" Braga
+- Additional Programming (SDL3 port, enhancements and bug fixes): Maurício "Mauk" Braga
 - Beta Testers: Jason Eames, Miikka Poikela, Jorrith Schaap, Santi Ontañón, Maurício Braga.
+
 
 * Copyright © **(Brain Games)** 
 
