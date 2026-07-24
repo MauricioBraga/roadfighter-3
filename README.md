@@ -17,7 +17,7 @@ http://roadfighter.jorito.net
 
 ## Project Goals
 
-This project was developed for the Retro Remakes competition in 2003. After so many years, the project has naturally begun to show its age. 
+This project was created for the Retro Remakes competition in 2003. After so many years, the project has naturally begun to show its age. 
 
 The game was originally developed using SDL 1.2, which is now obsolete and no longer maintained. In addition, only 32-bit binaries were available, with no native builds for modern platforms such as Apple Silicon (ARM) systems.
 
@@ -30,8 +30,7 @@ Our goal is to refactor the source code to use SDL3, while also introducing new 
   - Original soundtrack created by Jorito;
   - Extended original soundtrack (also created by Jorito), featuring music from another Brain Games remake, F1 Spirit;
   - Alternative soundtrack (created by Wolf), originally composed for the Road Fighter Wave MSX patch.
-
-- Added keyboard shortcuts (+ and -) to adjust the sound effects (SFX) volume.
+- Added keyboard shortcuts (press + and -) to adjust the sound effects (SFX) volume.
 - Added a cheat mode (press T to toggle).
 - Improved error reporting by displaying messages whenever required files are missing, making installation problems easier to diagnose.
 - Pause mode now mutes both music and sound effects while the game is paused.

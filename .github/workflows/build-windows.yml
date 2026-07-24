@@ -9,11 +9,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write   # needed to create the GitHub Release and upload the zip
+  contents: write     # needed to create the GitHub Release and upload the zip
 
 jobs:
   build-windows:
     runs-on: windows-latest
+
     defaults:
       run:
         shell: msys2 {0}
@@ -22,22 +23,22 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      # Uses MSYS2/MinGW64, the same environment already proven to build
-      # this project successfully on a developer machine (pacman-provided
-      # SDL3 packages, not vcpkg).
-      - name: Set up MSYS2 (MinGW64)
+      # Uses the MSYS2 UCRT64 environment, which provides the Microsoft 
+      # Universal C Runtime (UCRT) and is the recommended toolchain for 
+      # modern Windows applications.
+      - name: Set up MSYS2 (UCRT64)
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-sdl3
-            mingw-w64-x86_64-sdl3-image
-            mingw-w64-x86_64-sdl3-ttf
-            mingw-w64-x86_64-sdl3-mixer
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-sdl3
+            mingw-w64-ucrt-x86_64-sdl3-image
+            mingw-w64-ucrt-x86_64-sdl3-ttf
+            mingw-w64-ucrt-x86_64-sdl3-mixer
             zip
 
       - name: Configure (CMake)
@@ -51,14 +52,14 @@ jobs:
       # $<TARGET_RUNTIME_DLLS:roadfighter> in CMakeLists.txt only copies the
       # DLLs of directly-linked CMake targets (SDL3, SDL3_image, SDL3_ttf,
       # SDL3_mixer) - it does NOT walk their transitive dependencies. That
-      # misses things like the MinGW runtime itself (libstdc++-6.dll,
+      # misses things like the UCRT64 runtime itself (libstdc++-6.dll,
       # libgcc_s_seh-1.dll, libwinpthread-1.dll) and whatever SDL3_ttf/
       # SDL3_image/SDL3_mixer pull in under the hood (FreeType, HarfBuzz,
       # libpng, zlib, libogg/libvorbis, etc). We resolve the *full*
       # dependency closure with ldd instead, repeating until no new DLLs
       # are found, so the zip works on a clean Windows machine with no
-      # MSYS2/MinGW installed.
-      - name: Bundle all MinGW runtime DLLs
+      # MSYS2/UCRT64 installed.    
+      - name: Bundle all UCRT runtime DLLs
         run: |
           exe="build/roadfighter.exe"
           added=1
@@ -66,7 +67,7 @@ jobs:
             added=0
             for f in "$exe" build/*.dll; do
               [ -f "$f" ] || continue
-              for dep in $(ldd "$f" 2>/dev/null | grep '/mingw64/bin/' | awk '{print $3}'); do
+              for dep in $(ldd "$f" 2>/dev/null | grep '/ucrt64/bin/' | awk '{print $3}'); do
                 base=$(basename "$dep")
                 if [ ! -f "build/$base" ]; then
                   cp "$dep" "build/$base"
