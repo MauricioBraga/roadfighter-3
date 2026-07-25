@@ -37,11 +37,14 @@ int FUEL_LOSS=256;
 int CHEAT=0;	/* CHEAT==1 disables fuel consumption */
 
 // Music sets:
-int N_MUSIC_SETS=3;	/* number of soundsets folders available */
+int N_MUSIC_SETS=4;	/* number of soundsets folders available */
 int MUSIC_SET=1;	/* 1..N_MUSIC_SETS, cycled with F9 
 					* 1 = sound/set1 (Jorito original), 
 					* 2 = sound/set2 (Jorito Extended (F1 Spirit) ) 
-					* 3 = sound/set3 (Wolf alternative sound set) */
+					* 3 = sound/set3 (Wolf alternative sound set)
+					* 4 = sound/set4 (no stage music at all - only start/
+					*     gameover/levelcomplete play; during actual
+					*     gameplay only the engine/SFXs are heard) */
 
 // Engine volume:
 float ENGINE_VOLUME=1.0F;	/* 0.0..1.0, adjusted with -/+ */
@@ -86,6 +89,16 @@ static void play_level_music(int level)
 {
 	char path[64];
 	int idx;
+
+	// classic MSX mode.
+	if (MUSIC_SET==4) {
+		/* Set 4 has no level1..level6 files at all - only engine/SFX
+		   should be heard during gameplay, so just make sure nothing is
+		   left playing (e.g. from switching away from another set) and
+		   don't try to load anything. */ 
+			Sound_release_music();
+			return;
+	} /* if (MUSIC_SET==4) */ 
 
 	if (MUSIC_SET==1) {
 		/* Set 1 only has two music files, and they alternate:
