@@ -22,6 +22,11 @@ extern int start_level;
 
 extern int MUSIC_SET;
 
+// necessary to access CHEAT variable
+// in order to draw a cheat indicator on screen.
+extern int CHEAT;
+
+
 int CRoadFighter::playing_cycle(void)
 {
 	if (state_timmer==0) {
@@ -197,6 +202,23 @@ void CRoadFighter::playing_draw(SDL_Surface *screen)
 			} /* if */ 
 		} /* if */ 
 	} /* if */ 
+
+		/* Draw the "CHEAT" indicator: */ 
+	if (CHEAT==1) {
+    	SDL_Color c;
+    	SDL_Surface *sfc;
+
+    	c.r=255;
+    	c.g=0;
+    	c.b=0;
+    	sfc=TTF_RenderText_Blended(font1,"CHEAT",c);
+    	r.x=300;
+    	r.y=4;
+    	r.w=sfc->w;
+    	r.h=sfc->h;
+    	SDL_BlitSurface(sfc,0,screen,&r);
+    	SDL_FreeSurface(sfc);
+	} /* if cheat == 1;*/
 
 
 } /* CRoadFighter::playing_draw */ 

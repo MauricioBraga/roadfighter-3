@@ -472,23 +472,6 @@ void CRoadFighter::scoreboard_draw(int x,int y,SDL_Surface *screen)
 		SDL_BlitSurface(scoreboardleft_sfc,0,screen,&r);
 	} /* if */ 
 
-
-	/* Draw the "CHEAT ON" indicator: */ 
-	if (CHEAT==1) {
-    	SDL_Color c;
-    	SDL_Surface *sfc;
-
-    	c.r=255;
-    	c.g=0;
-    	c.b=0;
-    	sfc=TTF_RenderText_Blended(font1,"CHEAT ON",c);
-    	r.x=x+(scoreboard_sfc->w-sfc->w)/2;
-    	r.y=150;
-    	r.w=sfc->w;
-    	r.h=sfc->h;
-    	SDL_BlitSurface(sfc,0,screen,&r);
-    	SDL_FreeSurface(sfc);
-	} /* if cheat == 1;*/
-
+	 
 
 } /* CRoadFighter::scoreboard_draw */ 
