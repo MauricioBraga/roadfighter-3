@@ -26,12 +26,14 @@ Our goal is to refactor the source code to use SDL3, while also introducing new 
 ## What's New
 
 - Migrated the project from SDL 1.2 to SDL3, enabling modern builds and native 64-bit binaries.
-- Added three selectable music soundtracks (press F9 to toggle):
+- Added four selectable music soundtracks (press F9 to toggle):
   - Original soundtrack created by Jorito;
   - Extended original soundtrack (also created by Jorito), featuring music from another Brain Games remake, F1 Spirit;
   - Alternative soundtrack (created by Wolf), originally composed for the Road Fighter Wave MSX patch.
+  - classic MSX PSG Roadfighter soundtrack, composed by Konami, with no level gameplay music.
 - Added keyboard shortcuts (press + and -) to adjust the sound effects (SFX) volume.
 - Added a cheat mode (press T to toggle).
+- removed old retroremakes screen (disclaimer screen goes directly to the konami screen).
 - Improved error reporting by displaying messages whenever required files are missing, making installation problems easier to diagnose.
 - Pause mode now mutes both music and sound effects while the game is paused.
 - Bug fixes.
