@@ -29,8 +29,10 @@ int CRoadFighter::presentation_cycle(void)
 
 	if (presentation_state==0) presentation_timmer++;
 	if (presentation_state==1) presentation_timmer--;
-	if (presentation_state==2) presentation_timmer++;
-	if (presentation_state==3) presentation_timmer--;
+	
+	// removed the states that presented the retroremakes screen 
+	// if (presentation_state==2) presentation_timmer++;
+	// if (presentation_state==3) presentation_timmer--;
 
 	key_pressed=false;
 	if (state_timmer>=5) {
@@ -44,17 +46,28 @@ int CRoadFighter::presentation_cycle(void)
 		presentation_state=1;
 		if (presentation_timmer>presentation_fade_time) presentation_timmer=presentation_fade_time;
 	} /* if */ 
+	
+	
+	// removed the states that presented the retroremakes screen 
+	/*
 	if (presentation_state==2 && 
 		(state_timmer>=700 || key_pressed)) {
 		presentation_state=3;
 		if (presentation_timmer>presentation_fade_time) presentation_timmer=presentation_fade_time;
 	} /* if */ 
 
+	/* 
 	if (presentation_state==1 && presentation_timmer<=0) presentation_state=2;
 	if (presentation_state==3 && presentation_timmer<=0) {
 		output_debug_message("CRoadFighter::presentation_cycle: going to KONAMI_STATE.\n");
 		return KONAMI_STATE;
 	} /* if */ 
+
+	// now disclaimer goes directly to Konami screen.
+	if (presentation_state==1 && presentation_timmer<=0)  {
+		output_debug_message("CRoadFighter::presentation_cycle: going to KONAMI_STATE.\n");
+		return KONAMI_STATE;
+	}
 
 	return PRESENTATION_STATE;
 } /* CRoadFighter::presentation_cycle */ 
@@ -63,8 +76,15 @@ int CRoadFighter::presentation_cycle(void)
 
 void CRoadFighter::presentation_draw(SDL_Surface *screen)
 {
+	// removed the states that drew retroremakes screen.
+	// now disclaimer goes directly to Konami screen.
+	/*
 	if (presentation_state<2) SDL_BlitSurface(disclaimer_sfc,0,screen,0);
 						 else SDL_BlitSurface(retroremakes_sfc,0,screen,0);
+	*/
+	
+	// only disclaimer screen is drawn on this state now.
+	SDL_BlitSurface(disclaimer_sfc,0,screen,0);
 
 	{
 		float f=float(presentation_timmer)*(1.0F/float(presentation_fade_time));
