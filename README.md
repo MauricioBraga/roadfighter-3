@@ -8,7 +8,9 @@
 
 <p>
 
-This repository contains an updated version of the source code for Road Fighter Remake, originally developed by Brain Games for the Retro Remakes Competition in 2003.
+This repository contains an updated version of the source code for Road Fighter, a remake of a classic game created by Konami in the 80s.
+
+Road Fighter was originally developed by Braingames for the 2003 Retro Remakes Competition. Competing among 83 entries, it finished in 7th place and received excellent reviews.
 
 The official website of Brain Games' Road Fighter Remake is available here:
 
@@ -17,9 +19,7 @@ http://roadfighter.jorito.net
 
 ## Project Goals
 
-This project was created for the Retro Remakes competition in 2003. After so many years, the project has naturally begun to show its age. 
-
-The game was originally developed using SDL 1.2, which is now obsolete and no longer maintained. In addition, only 32-bit binaries were available, with no native builds for modern platforms such as Apple Silicon (ARM) systems.
+After so many years, the code of the game has naturally begun to show its age. RoadFighter was originally developed using SDL 1.2, which is now obsolete and no longer maintained. In addition, only 32-bit binaries were available, with no native builds for modern platforms such as Apple Silicon (ARM) systems.
 
 Our goal is to refactor the source code to use SDL3, while also introducing new features, bug fixes and general improvements. 
 
@@ -44,7 +44,7 @@ Our goal is to refactor the source code to use SDL3, while also introducing new 
 - Game Programming: Santi "Brain" Ontañón
 - Graphics: Miikka "MP83" Poikela
 - Music / SFX: Jorrith "Jorito" Schaap
-- Additional Programming (SDL3 port, enhancements and bug fixes): Maurício "Mauk" Braga
+- Additional Programming (SDL3 port, new features  and bug fixes): Maurício "Mauk" Braga
 - Beta Testers: Jason Eames, Miikka Poikela, Jorrith Schaap, Santi Ontañón, Maurício Braga.
 
 
